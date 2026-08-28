@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Sitij Biswal | AI & ML Developer</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#050505;color:#fff;line-height:1.6}
+nav{position:fixed;top:0;width:100%;z-index:10;padding:18px 8%;display:flex;justify-content:space-between;background:rgba(5,5,5,.9);backdrop-filter:blur(12px);border-bottom:1px solid #222}
+.logo{font-size:24px;font-weight:bold}.logo span,.accent{color:#00e5ff}
+nav ul{display:flex;gap:25px;list-style:none}nav a{color:#bbb;text-decoration:none}nav a:hover{color:#00e5ff}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 20px 60px;background:radial-gradient(circle at top,#103039,#050505 48%)}
+.hero-content{max-width:850px}.profile{width:150px;height:150px;margin:0 auto 25px;border:3px solid #00e5ff;border-radius:50%;overflow:hidden;box-shadow:0 0 35px rgba(0,229,255,.3);display:flex;align-items:center;justify-content:center;font-size:45px}.profile img{width:100%;height:100%;object-fit:cover}
+.hero h3{color:#00e5ff}.hero h1{font-size:clamp(50px,8vw,90px);line-height:1.05;margin:12px 0 22px}.hero p{color:#aaa;font-size:18px;max-width:700px;margin:auto}
+.buttons{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin-top:30px}.btn{padding:13px 24px;border-radius:30px;text-decoration:none;font-weight:bold}.primary{background:#00e5ff;color:#000}.secondary{border:1px solid #444;color:#fff}.secondary:hover{border-color:#00e5ff;color:#00e5ff}
+section{padding:95px 8%}.title{text-align:center;margin-bottom:50px}.title h2{font-size:40px}.title p{color:#777}
+.about{max-width:850px;margin:auto;text-align:center;color:#aaa;font-size:18px}.about p{margin-bottom:18px}
+.skills{max-width:850px;margin:auto}.skill{margin-bottom:20px}.skill-head{display:flex;justify-content:space-between}.skill-head span:last-child{color:#00e5ff}.bar{height:8px;background:#1b1b1b;border-radius:20px;overflow:hidden}.progress{height:100%;background:#00e5ff}
+.projects{max-width:1150px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.project{padding:28px;background:#111;border:1px solid #252525;border-radius:18px;transition:.25s}.project:hover{transform:translateY(-7px);border-color:#00e5ff}.icon{font-size:38px}.project h3{margin:10px 0}.project p{color:#999;margin-bottom:16px}.tech{color:#00e5ff;font-size:14px}.domain{display:inline-block;color:#00e5ff;background:#10282c;padding:4px 10px;border-radius:20px;font-size:12px;margin:15px 0}.project-link{display:block;text-align:center;border:1px solid #333;padding:9px;border-radius:8px;color:#fff;text-decoration:none}.project-link:hover{background:#00e5ff;color:#000}
+.contact{max-width:700px;margin:auto}.contact form{display:flex;flex-direction:column;gap:14px}input,textarea{padding:14px;background:#111;border:1px solid #333;border-radius:8px;color:#fff;outline:none}textarea{height:140px;resize:vertical}button{padding:14px;border:0;border-radius:30px;background:#00e5ff;font-weight:bold;cursor:pointer}
+.social{display:flex;justify-content:center;gap:12px;margin-top:25px}.social a{color:#fff;text-decoration:none;border:1px solid #333;padding:10px 18px;border-radius:25px}.social a:hover{color:#00e5ff;border-color:#00e5ff}
+footer{text-align:center;padding:28px;color:#666;border-top:1px solid #222}
+@media(max-width:850px){.projects{grid-template-columns:1fr 1fr}}@media(max-width:600px){nav ul{display:none}.projects{grid-template-columns:1fr}section{padding:75px 6%}}
+</style>
+</head>
+<body>
+<nav><div class="logo">SITIJ<span>.</span></div><ul>
+<li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li>
+</ul></nav>
+
+<section class="hero" id="home"><div class="hero-content">
+<div class="profile"><img src="{{ url_for('static', filename='profile.jpg') }}" alt="Sitij Biswal"></div>
+<h3>HELLO, I'M</h3><h1>Sitij <span class="accent">Biswal</span></h1>
+<p>B.Tech Computer Science Engineering student specializing in Artificial Intelligence & Machine Learning.</p>
+<div class="buttons"><a class="btn primary" href="#projects">Explore Projects</a><a class="btn secondary" href="{{ url_for('static', filename='resume.pdf') }}" download>Download Resume</a></div>
+</div></section>
+
+<section id="about"><div class="title"><h2>About <span class="accent">Me</span></h2><p>My journey into technology</p></div>
+<div class="about"><p>I'm Sitij Biswal, a Computer Science Engineering student focused on Artificial Intelligence and Machine Learning.</p><p>I enjoy using Python to build intelligent systems and solve real-world problems through technology.</p></div></section>
+
+<section id="skills"><div class="title"><h2>My <span class="accent">Skills</span></h2><p>Technologies I'm learning and using</p></div>
+<div class="skills">{% for skill in skills %}<div class="skill"><div class="skill-head"><span>{{ skill.name }}</span><span>{{ skill.level }}%</span></div><div class="bar"><div class="progress" style="width:{{ skill.level }}%"></div></div></div>{% endfor %}</div></section>
+
+<section id="projects"><div class="title"><h2>Featured <span class="accent">Projects</span></h2><p>Things I've built with AI & ML</p></div>
+<div class="projects">{% for project in projects %}<article class="project"><div class="icon">{{ project.icon }}</div><h3>{{ project.title }}</h3><p>{{ project.description }}</p><div class="tech">{{ project.tech_stack }}</div><div class="domain">{{ project.domain }}</div><a class="project-link" href="{{ project.link }}" target="_blank">View on GitHub →</a></article>{% endfor %}</div></section>
+
+<section id="contact"><div class="title"><h2>Let's <span class="accent">Connect</span></h2><p>Have an idea? Let's build something.</p></div>
+<div class="contact"><form action="/contact" method="POST"><input name="name" placeholder="Your Name" required><input type="email" name="email" placeholder="Your Email" required><textarea name="message" placeholder="Your Message" required></textarea><button type="submit">Send Message 🚀</button></form>
+<div class="social"><a href="https://github.com/YOUR_USERNAME" target="_blank">GitHub</a><a href="https://linkedin.com/in/YOUR_USERNAME" target="_blank">LinkedIn</a></div></div></section>
+
+<footer>© 2026 <span class="accent">Sitij Biswal</span> · Built with Python & Flask</footer>
+</body>
+</html>
