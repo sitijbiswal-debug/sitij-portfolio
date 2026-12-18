@@ -1,4 +1,3 @@
-import os
 import re
 
 from flask import Flask, render_template, request
@@ -45,7 +44,6 @@ skills = [
     {"name": "PyTorch", "level": 65},
     {"name": "Git & GitHub", "level": 65}
 ]
-
 
 @app.after_request
 def add_security_headers(response):
